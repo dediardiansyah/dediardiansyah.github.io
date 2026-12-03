@@ -103,7 +103,7 @@ Only `transform` and `opacity` animate in CSS. All of it is opt-in under `prefer
 | The experience line grows down the roles as they scroll past, and each role's node pops as it arrives | Line tied to scroll; node 0.5s on entry | Reads as time passing |
 | A project title steps 0.5rem toward the reader on hover and focus | 220ms | Shows the row is a link |
 
-Entrances play once, on their own clock, when a block is 12% of the way up the screen: an IntersectionObserver in `main.js` marks it, and CSS holds each animation on its first frame until then. The first version tied them to the scroll position. The text then moved slower than the page, which read as lag, and the motion was too faint to notice. Only things that lengthen or leave stay tied to scroll: the experience line and the hero on exit.
+Entrances play once, on their own clock, when a block is 12% of the way up the screen: an IntersectionObserver in `main.js` marks it, and CSS holds each animation on its first frame until then. The first version tied them to the scroll position. The text then moved slower than the page, which read as lag, and the motion was too faint to notice. Only things that lengthen or leave stay tied to scroll: the experience line and the hero on exit. Blocks the page skips over (a nav link, a dragged scrollbar, a reload mid-page) land in their final state at once; otherwise scrolling back up met empty space that filled in late and felt stuck.
 
 Body text never moves after it lands. Without JavaScript nothing is held back. Browsers without scroll-driven animations show the experience line and the hero exit in their final state.
 

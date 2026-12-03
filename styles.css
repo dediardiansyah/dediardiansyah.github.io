@@ -646,6 +646,9 @@ h2 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* The section links and the skip link glide to their target instead of jumping. */
+  :root { scroll-behavior: smooth; }
+
   /* Opening: the name rises line by line, then the rest settles in reading order. */
   h1 .line > span { animation: rise 900ms var(--ease-out) both; }
   h1 .line + .line > span { animation-delay: 90ms; }

@@ -31,19 +31,29 @@ addEventListener('storage', (event) => {
 // Scroll reveals: each block plays its entrance once as it comes into view (styles.css, .reveal).
 // Blocks that arrive together are staggered. Nothing is hidden unless this runs.
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const pending = new Set(document.querySelectorAll('main h2, .projects > li, .sites > li, .lab > li, .timeline > li, .skills > div, .mail, .elsewhere'));
+
+  const show = (block, delay) => {
+    block.style.setProperty('--d', delay);
+    block.classList.add('is-in');
+    pending.delete(block);
+    observer.unobserve(block);
+  };
+
   const observer = new IntersectionObserver((entries) => {
     let n = 0;
-    for (const { target, isIntersecting, boundingClientRect } of entries) {
-      // Blocks already above the screen (a reload or a jump mid-page) show without waiting.
-      if (!isIntersecting && boundingClientRect.top > 0) continue;
-      if (isIntersecting) target.style.setProperty('--d', `${Math.min(n++, 5) * 90}ms`);
-      target.classList.add('is-in');
-      observer.unobserve(target);
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) show(target, `${Math.min(n++, 5) * 90}ms`);
+    }
+    // Blocks the page skipped over (a nav link, a dragged scrollbar, a reload mid-page) land in
+    // their final state at once, so scrolling back up never meets empty space still to animate.
+    for (const block of pending) {
+      if (block.getBoundingClientRect().bottom > 0) continue;
+      show(block, '0ms');
+      for (const animation of block.getAnimations({ subtree: true })) animation.finish();
     }
   }, { rootMargin: '0px 0px -12% 0px' });
 
   document.documentElement.classList.add('reveal');
-  for (const block of document.querySelectorAll('main h2, .projects > li, .sites > li, .lab > li, .timeline > li, .skills > div, .mail, .elsewhere')) {
-    observer.observe(block);
-  }
+  for (const block of pending) observer.observe(block);
 }
