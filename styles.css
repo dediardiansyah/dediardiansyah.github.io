@@ -1,0 +1,739 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("fonts/spline-sans-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* Tokens. Reasons for each value live in DESIGN.md. */
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+  &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+  --paper: light-dark(#f6f5f1, #121211);
+  --ink: light-dark(#1b1a17, #eceae4);
+  --muted: light-dark(#5c5a54, #a19f98);
+  --rule: light-dark(#dad8d1, #2d2c29);
+  --accent: light-dark(#bf4000, #ff4000);
+
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Spline Sans Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+
+  --step-name: clamp(3.25rem, 1rem + 7vw, 7rem);
+  --step-h2: clamp(2.25rem, 1.25rem + 4vw, 4.5rem);
+  --step-project: clamp(1.75rem, 1.1rem + 2.4vw, 3rem);
+  --step-site: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --step-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --step-title: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  --step-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-mono: 0.8125rem;
+  --section-gap: 6rem;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 48rem) {
+  :root { --section-gap: 9rem; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-body);
+  font-size-adjust: from-font;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+p { text-wrap: pretty; }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 160ms ease-out;
+}
+
+a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
+a:active { text-decoration-color: var(--accent); }
+
+/* Only links that leave the site get the arrow. */
+a[href^="http"]::after {
+  content: "\2197";
+  content: "\2197" / "";
+  margin-inline-start: 0.15em;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-block;
+}
+
+button, summary { cursor: pointer; }
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 2;
+  padding: 0.625rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  translate: 0 -200%;
+
+  &:focus-visible { translate: 0 0; }
+}
+
+.wrap {
+  --gutter: 1rem;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+
+  @media (min-width: 34rem) { --gutter: 1.5rem; }
+  @media (min-width: 64rem) { --gutter: 2.5rem; }
+}
+
+.stack {
+  font-family: var(--mono);
+  font-size: var(--step-mono);
+  font-weight: 400;
+  font-size-adjust: none;
+  line-height: 1.7;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+
+  ul { display: flex; flex-wrap: wrap; gap: 0 0.25rem; margin-inline-start: -0.5rem; }
+
+  nav a {
+    display: inline-block;
+    padding: 0.625rem 0.5rem;
+    font-size: 0.9375rem;
+    text-decoration-color: transparent;
+
+    &:hover { text-decoration-color: var(--ink); }
+  }
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  margin-inline-end: -0.625rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  transition: background-color 160ms ease-out;
+
+  &:hover { background: var(--rule); }
+  &:active { translate: 0 1px; }
+  &[hidden] { display: none; }
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .to-light { display: none; }
+}
+
+/* Show the action for whichever scheme is rendered: stored choice first, then the system. */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle {
+  .to-dark { display: none; }
+  .to-light { display: contents; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle {
+    .to-dark { display: none; }
+    .to-light { display: contents; }
+  }
+}
+
+/* Hero: the first screen is a stage. Phones put the lattice below the intro, wide screens beside the name. */
+.hero {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 0.5rem var(--section-gap);
+
+  @media (min-width: 52rem) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3rem;
+    min-block-size: calc(100svh - 3.75rem);
+    padding-block: 2rem 5rem;
+  }
+}
+
+.intro { display: grid; gap: 1.25rem; }
+
+h1 {
+  margin-block-end: 0.25rem;
+  font-size: var(--step-name);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+
+  /* Each line clips its own text so the name can rise into view. The padding keeps the "y" descender. */
+  .line { display: block; overflow: clip; padding-block-end: 0.12em; margin-block-end: -0.12em; }
+  .line > span { display: block; }
+}
+
+.role { font-size: var(--step-lead); font-weight: 500; line-height: 1.35; }
+.lede { max-width: 42ch; color: var(--muted); }
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-block-start: 0.5rem;
+
+  a:not(.button) { padding-block: 0.625rem; }
+}
+
+.button {
+  display: inline-block;
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease-out;
+
+  &:hover { background: var(--accent); }
+  &:active { translate: 0 1px; }
+}
+
+/* Narrow screens: the stage runs edge to edge so the lattice can use the full width,
+   while the hint, label and Pause button keep the page gutters. */
+.stage {
+  display: grid;
+  /* The middle column matches the lattice (up to 36rem) less a gutter each side. */
+  grid-template-columns: minmax(var(--gutter), 1fr) minmax(0, calc(36rem - 2 * var(--gutter))) minmax(var(--gutter), 1fr);
+  margin-inline: calc(var(--gutter) * -1);
+
+  > * { grid-area: 2 / 2; }
+  > .hint { grid-row: 1; justify-self: center; }
+  /* The tap target takes its size from the same rule as the lattice; an empty button would otherwise shrink to nothing. */
+  > .lattice, > .reshape { grid-column: 1 / -1; justify-self: center; width: min(100%, 36rem); }
+
+  @media (min-width: 52rem) {
+    grid-template-columns: auto;
+    margin-inline: 0;
+
+    > *, > .lattice, > .reshape { grid-column: 1; }
+    > .lattice, > .reshape { width: clamp(18rem, 38vw, 30rem); }
+  }
+}
+
+/* The LUT lattice: SVG poster first, canvas on top once it has drawn. */
+.lattice {
+  position: relative;
+  aspect-ratio: 1;
+  color: var(--ink);
+  content-visibility: auto;
+
+  svg, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  canvas { opacity: 0; }
+
+  &.is-live {
+    svg { opacity: 0; }
+    canvas { opacity: 1; }
+  }
+}
+
+/* Covers the lattice: a tap or click moves the points to the next color space. */
+.reshape {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  &[hidden] { display: none; }
+}
+
+/* Names the color space on show; sits in the lattice's empty lower-left corner. */
+.space {
+  position: relative;
+  align-self: end;
+  justify-self: start;
+  font-family: var(--mono);
+  font-size: var(--step-mono);
+  font-size-adjust: none;
+  line-height: 2.75rem;
+  color: var(--muted);
+  pointer-events: none;
+
+  &[hidden] { display: none; }
+}
+
+/* Sits above the lattice in its own row, so it never moves while the shape changes. */
+.hint {
+  font-family: var(--mono);
+  font-size: var(--step-mono);
+  font-size-adjust: none;
+  color: var(--muted);
+
+  &::before { content: "tap to change"; }
+  @media (hover: hover) { &::before { content: "click to change"; } }
+  &[hidden] { display: none; }
+}
+
+/* Sits in the lattice's empty lower-right corner; shown only while the canvas moves. */
+.spin-toggle {
+  position: relative;
+  align-self: end;
+  justify-self: end;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  margin-inline-end: -0.625rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  transition: color 160ms ease-out, background-color 160ms ease-out;
+
+  &:hover { color: var(--ink); background: var(--rule); }
+  &:active { translate: 0 1px; }
+  &[hidden] { display: none; }
+
+  svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+  .play, &.is-paused .pause { display: none; }
+  &.is-paused .play { display: block; }
+}
+
+/* Sections: a big label under a hairline that starts at an accent node. */
+section:not(.hero) { padding-block-end: var(--section-gap); }
+
+/* The label clips its own text so it can rise into place like the name; the padding keeps descenders and the node inside the clip. */
+h2 {
+  position: relative;
+  overflow: clip;
+  margin-block-end: calc(2.5rem - 0.15em);
+  padding-block: 1.75rem 0.15em;
+  font-size: var(--step-h2);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.035em;
+
+  > span { display: inline-block; }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0.25rem;
+    height: 1px;
+    background: var(--rule);
+    transform-origin: left;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+/* Selected work: numbered rows, title large, description and stack side by side on wide screens. */
+.projects {
+  counter-reset: project;
+  border-block-end: 1px solid var(--rule);
+
+  > li {
+    counter-increment: project;
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 2rem 2.25rem;
+
+    &::before {
+      content: counter(project, decimal-leading-zero);
+      font-family: var(--mono);
+      font-size: var(--step-mono);
+      font-size-adjust: none;
+      color: var(--muted);
+      transition: color 160ms ease-out;
+    }
+
+    /* Row hairline, drawn on scroll. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 0;
+      height: 1px;
+      background: var(--rule);
+      transform-origin: left;
+    }
+
+    &:has(h3 a:hover, h3 a:focus-visible)::before { color: var(--accent); }
+
+    @media (min-width: 56rem) {
+      grid-template-columns: 4.5rem minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1rem 2.5rem;
+      padding-block: 2.75rem 3rem;
+
+      &::before { grid-row: 1 / span 2; padding-block-start: 1rem; }
+      h3 { grid-column: 2 / -1; }
+      .stack { padding-block-start: 0.2rem; }
+    }
+  }
+
+  h3 {
+    font-size: var(--step-project);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  h3 a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    margin-block: -0.5rem;
+    text-decoration-color: transparent;
+
+    &:hover { text-decoration-color: var(--ink); }
+  }
+
+  p:not(.stack) { max-width: 56ch; color: var(--muted); }
+}
+
+/* Client websites: names set large and left to wrap. */
+.sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+
+  li { display: grid; justify-items: start; gap: 0.125rem; }
+
+  li > :first-child {
+    font-size: var(--step-site);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  li > a:first-child {
+    text-decoration-color: transparent;
+
+    &:hover { text-decoration-color: var(--accent); }
+  }
+}
+
+/* Lab: two columns of short entries. */
+.lab {
+  display: grid;
+  gap: 2rem 3rem;
+
+  @media (min-width: 48rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--rule);
+  }
+
+  h3 { font-size: var(--step-title); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  h3 a { display: inline-block; padding-block: 0.5rem; margin-block: -0.5rem; }
+  p:not(.stack) { max-width: 48ch; margin-block-start: 0.25rem; color: var(--muted); }
+}
+
+/* Experience: a line that grows down the roles; the current role's node takes the accent. */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding-inline-start: 1.75rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.5rem 0.5rem;
+    inset-inline-start: 0.25rem;
+    width: 1px;
+    background: var(--rule);
+    transform-origin: top;
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+
+    @media (min-width: 48rem) {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -1.75rem;
+      inset-block-start: 0.45rem;
+      width: 0.5625rem;
+      height: 0.5625rem;
+      border: 1.5px solid var(--muted);
+      border-radius: 50%;
+      background: var(--paper);
+    }
+
+    &:first-child::before { border-color: var(--accent); background: var(--accent); }
+  }
+
+  .dates {
+    font-family: var(--mono);
+    font-size: var(--step-mono);
+    font-size-adjust: none;
+    line-height: 1.6;
+    color: var(--muted);
+
+    @media (min-width: 48rem) { padding-block-start: 0.35rem; }
+  }
+
+  h3 { font-size: var(--step-title); font-weight: 650; line-height: 1.3; }
+  p:not(.dates) { margin-block-start: 0.25rem; color: var(--muted); }
+}
+
+.skills {
+  display: grid;
+  gap: 1rem;
+
+  div {
+    display: grid;
+    gap: 0.125rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--rule);
+
+    @media (min-width: 48rem) {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: 2rem;
+      padding-inline-start: 1.75rem;
+    }
+  }
+
+  dt { font-weight: 600; }
+  dd { color: var(--muted); }
+}
+
+/* Contact: the address is the largest link on the page. */
+.mail {
+  font-size: clamp(1.375rem, 0.6rem + 4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+
+  a {
+    text-decoration-color: var(--rule);
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.14em;
+
+    &:hover { text-decoration-color: var(--accent); text-decoration-thickness: 0.06em; }
+  }
+}
+
+.elsewhere { margin-block-start: 1.5rem; color: var(--muted); }
+
+.site-footer {
+  padding-block: 0 3rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+
+  a { display: inline-block; padding-block: 0.8125rem; margin-block: -0.8125rem; }
+}
+
+/* Motion: opt-in only. With reduced motion everything sits in its final state and the lattice stays a poster. */
+@keyframes rise {
+  from { translate: 0 105%; }
+}
+
+@keyframes settle {
+  from { opacity: 0; translate: 0 1rem; }
+}
+
+@keyframes land {
+  from { opacity: 0; translate: 0 2.5rem; }
+}
+
+@keyframes surface {
+  from { translate: 0 130%; }
+}
+
+/* "to" only, so they stack on top of the opening animations instead of replacing them. */
+@keyframes drift-out {
+  to { opacity: 0; translate: 0 30%; }
+}
+
+@keyframes shrink-out {
+  to { opacity: 0; scale: 0.85; }
+}
+
+@keyframes draw-x {
+  from { scale: 0 1; }
+}
+
+@keyframes draw-y {
+  from { scale: 1 0; }
+}
+
+@keyframes pop {
+  from { scale: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening: the name rises line by line, then the rest settles in reading order. */
+  h1 .line > span { animation: rise 900ms var(--ease-out) both; }
+  h1 .line + .line > span { animation-delay: 90ms; }
+
+  .intro > :not(h1) {
+    --stagger: 90ms;
+    animation: settle 800ms var(--ease-out) both;
+  }
+
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .intro > :not(h1) { animation-delay: calc(sibling-index() * var(--stagger) + 120ms); }
+  }
+
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .intro > :nth-child(2) { animation-delay: 300ms; }
+    .intro > :nth-child(3) { animation-delay: 390ms; }
+    .intro > :nth-child(4) { animation-delay: 480ms; }
+  }
+
+  .stage { animation: settle 1000ms var(--ease-out) 150ms both; }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* Leaving the first screen: the intro trails the scroll and fades, the lattice shrinks back.
+       Stacked, the trailing intro would slide over the lattice, so it only drifts beside it. */
+    @media (min-width: 52rem) {
+      .intro {
+        animation: drift-out linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 90%;
+      }
+    }
+
+    .stage {
+      animation: settle 1000ms var(--ease-out) 150ms both, shrink-out linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, exit 0% exit 90%;
+    }
+
+    /* The experience line grows as the roles scroll past. It only lengthens, so it never holds the text back. */
+    .timeline { view-timeline: --roles; }
+
+    .timeline::before {
+      animation: draw-y linear both;
+      animation-timeline: --roles;
+      animation-range: entry 20% cover 60%;
+    }
+  }
+
+  /* Reveals. main.js adds .reveal to the page and .is-in to each block once it is in view, and sets --d
+     to stagger blocks that arrive together. Each entrance plays once on its own clock; tying it to the
+     scroll made the content trail the page. Without the script nothing is hidden. */
+  .reveal {
+    /* Section label: the node pops, the hairline draws out from it, the words rise from behind the clip. */
+    h2::after { animation: pop 500ms var(--ease-out) var(--d, 0ms) both; }
+    h2::before { animation: draw-x 1200ms var(--ease-out) calc(var(--d, 0ms) + 100ms) both; }
+    h2 > span { animation: surface 1000ms var(--ease-out) calc(var(--d, 0ms) + 150ms) both; }
+
+    /* Project row: the hairline draws, then number and title, description and stack come up in turn. */
+    .projects > li::after { animation: draw-x 1200ms var(--ease-out) var(--d, 0ms) both; }
+
+    .projects > li::before,
+    .projects > li > * { animation: land 900ms var(--ease-out) var(--d, 0ms) both; }
+
+    .projects > li > p { animation-delay: calc(var(--d, 0ms) + 120ms); }
+    .projects > li > .stack { animation-delay: calc(var(--d, 0ms) + 240ms); }
+
+    .sites > li,
+    .lab > li,
+    .timeline > li,
+    .skills > div,
+    .mail,
+    .elsewhere { animation: land 900ms var(--ease-out) var(--d, 0ms) both; }
+
+    .timeline > li::before { animation: pop 500ms var(--ease-out) calc(var(--d, 0ms) + 200ms) both; }
+
+    /* Held on the first frame until the block is in view. */
+    h2::after, h2::before, h2 > span,
+    .projects > li::after, .projects > li::before, .projects > li > *,
+    .sites > li, .lab > li, .timeline > li, .timeline > li::before,
+    .skills > div, .mail, .elsewhere { animation-play-state: var(--play, paused); }
+
+    .is-in { --play: running; }
+  }
+
+  /* Project titles step toward the reader on hover and focus. */
+  .projects h3 a {
+    transition: translate 220ms var(--ease-out), text-decoration-color 160ms ease-out;
+
+    &:hover, &:focus-visible { translate: 0.5rem 0; }
+  }
+}
