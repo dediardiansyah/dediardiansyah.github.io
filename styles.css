@@ -603,8 +603,6 @@ h2 {
   padding-block: 0 3rem;
   font-size: 0.875rem;
   color: var(--muted);
-
-  a { display: inline-block; padding-block: 0.8125rem; margin-block: -0.8125rem; }
 }
 
 /* Motion: opt-in only. With reduced motion everything sits in its final state and the lattice stays a poster. */

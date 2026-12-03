@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Source of assets/og.png, the 1200 x 630 link preview. See README for the capture command. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Link preview</title>
+  <style>
+    @font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; }
+    @font-face { font-family: "Spline Sans Mono"; src: url("../fonts/spline-sans-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; }
+
+    html, body { margin: 0; }
+
+    body {
+      display: grid;
+      grid-template-columns: 1fr 470px;
+      align-items: center;
+      gap: 24px;
+      box-sizing: border-box;
+      width: 1200px;
+      height: 630px;
+      padding: 64px 56px 64px 80px;
+      overflow: hidden;
+      background: #F6F5F1;
+      color: #1B1A17;
+      font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .url {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 36px;
+      font: 400 24px "Spline Sans Mono", monospace;
+      color: #5C5A54;
+    }
+
+    .url::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #BF4000; }
+
+    h1 { margin: 0; font-size: 112px; font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; }
+
+    .role { margin: 36px 0 0; font-size: 32px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+
+    .work { margin: 16px 0 0; font: 400 22px/1.5 "Spline Sans Mono", monospace; color: #5C5A54; }
+
+    svg { width: 470px; height: 470px; }
+  </style>
+</head>
+<body>
+  <div>
+    <p class="url">dediardiansyah.github.io</p>
+    <h1>Dedi<br>Ardiansyah</h1>
+    <p class="role">Full-stack developer at<br>PT Dengan Senang Hati, Bandung</p>
+    <p class="work">SSNAPP photobooth, Toqoo POS, VisualSpace ERP</p>
+  </div>
+  <svg viewBox="0 0 280 280" aria-hidden="true"><use href="../assets/lattice.svg#lattice"/></svg>
+</body>
+</html>
